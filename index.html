@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>WEB-PROGRAMOZÁS I. ZH</title>
+    <style>
+        body {
+            background-color: #99f; /* Feladat szerinti háttérszín */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .diak-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-weight: bold;
+            color: black;
+        }
+        .container {
+            width: 700px;
+            margin: 50px auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .layout-table {
+            width: 100%;
+        }
+        .form-td {
+            width: 50%;
+            vertical-align: top;
+        }
+        .img-td {
+            width: 50%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .img-td img {
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+        /* Űrlap táblázat */
+        .form-table {
+            border-collapse: collapse;
+        }
+        .form-table td {
+            padding: 4px;
+            vertical-align: middle;
+        }
+        .label-cell {
+            text-align: left;
+            font-weight: bold;
+        }
+        .input-cell input[type="text"], 
+        .input-cell input[type="password"] {
+            width: 150px;
+        }
+        /* Hibajelzések formázása */
+        .error-msg {
+            color: red;
+            font-weight: bold;
+            font-size: 14px;
+            height: 18px; /* Helybiztosítás az előző sornak */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="diak-info">
+        Tóth Brigitta (H0E8QF) / Nemes Bence (OO6G97)
+    </div>
+
+    <div class="container">
+        <h1>WEB-PROGRAMOZÁS I</h1>
+        <h2>Regisztráció:</h2>
+
+        <table class="layout-table">
+            <tr>
+                <td class="form-td">
+                    <form action="feldolgoz.php" method="POST" id="regForm" onsubmit="return validateForm()">
+                        <table class="form-table">
+                            <tr><td colspan="2" class="error-msg" id="err_email"></td></tr>
+                            <tr>
+                                <td class="label-cell">E-mail:</td>
+                                <td class="input-cell"><input type="text" id="email" name="email"></td>
+                            </tr>
+
+                            <tr><td colspan="2" class="error-msg" id="err_nev"></td></tr>
+                            <tr>
+                                <td class="label-cell">Név:</td>
+                                <td class="input-cell"><input type="text" id="nev" name="nev"></td>
+                            </tr>
+
+                            <tr><td colspan="2" class="error-msg" id="err_jelszo"></td></tr>
+                            <tr>
+                                <td class="label-cell">Jelszó:</td>
+                                <td class="input-cell"><input type="password" id="jelszo" name="jelszo"></td>
+                            </tr>
+
+                            <tr><td colspan="2" class="error-msg" id="err_kor"></td></tr>
+                            <tr>
+                                <td class="label-cell">Kor:</td>
+                                <td class="input-cell"><input type="text" id="kor" name="kor"></td>
+                            </tr>
+
+                            <tr><td colspan="2" class="error-msg" id="err_nem"></td></tr>
+                            <tr>
+                                <td class="label-cell">Nem:</td>
+                                <td class="input-cell" id="nem_container">
+                                    <input type="radio" name="nem" value="Nő" id="nem_no"> <label for="nem_no">Nő</label>
+                                    <input type="radio" name="nem" value="Férfi" id="nem_ferfi"> <label for="nem_ferfi">Férfi</label>
+                                </td>
+                            </tr>
+
+                            <tr><td colspan="2" style="height: 10px;"></td></tr>
+                            <tr>
+                                <td></td>
+                                <td><input type="submit" value="Küldés"></td>
+                            </tr>
+                        </table>
+                    </form>
+                </td>
+                <td class="img-td">
+                    <img src="kep.jpg" alt="Regisztráció kép" width="200">
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            
+            // Mezők lekérése
+            let email = document.getElementById("email");
+            let nev = document.getElementById("nev");
+            let jelszo = document.getElementById("jelszo");
+            let kor = document.getElementById("kor");
+            let nem = document.querySelector('input[name="nem"]:checked');
+            let nemContainer = document.getElementById("nem_container");
+
+            // Hibaüzenet tartók lekérése
+            let err_email = document.getElementById("err_email");
+            let err_nev = document.getElementById("err_nev");
+            let err_jelszo = document.getElementById("err_jelszo");
+            let err_kor = document.getElementById("err_kor");
+            let err_nem = document.getElementById("err_nem");
+
+            // Resetelés (hátterek és szövegek törlése)
+            [email, nev, jelszo, kor, nemContainer].forEach(el => el.style.backgroundColor = "");
+            [err_email, err_nev, err_jelszo, err_kor, err_nem].forEach(el => el.innerText = "");
+
+            let checkPattern = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+
+            // a & b) E-mail ellenőrzés
+            if (email.value.trim() === "" || !checkPattern.test(email.value)) {
+                email.style.backgroundColor = "#f99";
+                err_email.innerText = "Hibás adat:";
+                isValid = false;
+            }
+
+            // c) Név ellenőrzés (5-30 karakter)
+            if (nev.value.trim() === "" || nev.value.length < 5 || nev.value.length > 30) {
+                nev.style.backgroundColor = "#f99";
+                err_nev.innerText = "Hibás adat:";
+                isValid = false;
+            }
+
+            // d) Jelszó ellenőrzés (6-12 karakter)
+            if (jelszo.value === "" || jelszo.value.length < 6 || jelszo.value.length > 12) {
+                jelszo.style.backgroundColor = "#f99";
+                err_jelszo.innerText = "Hibás adat:";
+                isValid = false;
+            }
+
+            // e) Kor ellenőrzés (Szám, 18-100)
+            let korErtek = parseInt(kor.value);
+            if (kor.value.trim() === "" || isNaN(korErtek) || korErtek < 18 || korErtek > 100) {
+                kor.style.backgroundColor = "#f99";
+                err_kor.innerText = "Hibás adat:";
+                isValid = false;
+            }
+
+            // Nem ellenőrzése
+            if (!nem) {
+                nemContainer.style.backgroundColor = "#f99";
+                err_nem.innerText = "Hibás adat:";
+                isValid = false;
+            }
+
+            return isValid; // Ha false, megakadályozza az űrlap elküldését
+        }
+    </script>
+</body>
+</html>
